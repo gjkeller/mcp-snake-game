@@ -1,0 +1,260 @@
+:root {
+  --bg: #141414;
+  --panel: #181818;
+  --panel-soft: #202020;
+  --text: #e4e4e4;
+  --muted: rgba(228, 228, 228, 0.55);
+  --border: rgba(228, 228, 228, 0.07);
+  --hover: rgba(228, 228, 228, 0.07);
+  --active: rgba(228, 228, 228, 0.12);
+  --accent: #88c0d0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 8px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.game-panel {
+  min-height: 0;
+  padding: 8px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(60px, 1fr));
+  gap: 6px;
+}
+
+.stat {
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 7px;
+  display: grid;
+  gap: 2px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.stat strong {
+  font-size: 13px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+select,
+input,
+button {
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: #141414;
+  color: var(--text);
+  padding: 5px 8px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--hover);
+}
+
+button:active {
+  background: var(--active);
+}
+
+#start-btn {
+  background: rgba(136, 192, 208, 0.2);
+}
+
+button.secondary {
+  color: var(--muted);
+}
+
+.setup-panel {
+  border: 1px solid var(--border);
+  background: #141414;
+  border-radius: 8px;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+}
+
+.setup-panel.hidden {
+  display: none;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.canvas-wrap {
+  min-height: 0;
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #141414;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1 / 1;
+  background: #181818;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.75);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.overlay h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.overlay p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.status {
+  margin: 0;
+  min-height: 16px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.leaderboard-panel {
+  min-height: 0;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.leaderboard-panel h2 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.leaderboard {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.leaderboard li {
+  color: var(--muted);
+  margin-bottom: 7px;
+  font-size: 11px;
+}
+
+.leaderboard strong {
+  color: var(--text);
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .leaderboard-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

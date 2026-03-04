@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake MCP App</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel game-panel">
+        <header class="topbar">
+          <div class="brand">
+            <h1>Snake</h1>
+            <p>Play while Cursor works</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+            <div class="stat"><span>Apples</span><strong id="apples">0</strong></div>
+            <div class="stat"><span>Speed</span><strong id="speed">1x</strong></div>
+            <div class="stat"><span>Best</span><strong id="best">0</strong></div>
+          </div>
+          <div class="actions">
+            <button id="start-btn" type="button">Start</button>
+            <button id="pause-btn" type="button">Pause</button>
+            <button id="restart-btn" type="button">Restart</button>
+            <button id="settings-btn" type="button" class="secondary">Settings</button>
+          </div>
+        </header>
+
+        <section id="setup-panel" class="setup-panel hidden">
+          <div class="controls-grid">
+            <label>
+              Board
+              <select id="board-size">
+                <option value="18">Small</option>
+                <option value="22" selected>Medium</option>
+                <option value="28">Large</option>
+              </select>
+            </label>
+            <label>
+              Difficulty
+              <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="normal" selected>Normal</option>
+                <option value="hard">Hard</option>
+                <option value="insane">Insane</option>
+              </select>
+            </label>
+            <label>
+              Border mode
+              <select id="wall-mode">
+                <option value="walls" selected>Walls</option>
+                <option value="wrap">Wrap</option>
+              </select>
+            </label>
+            <label>
+              Name
+              <input id="player-name" maxlength="16" value="player" />
+            </label>
+          </div>
+          <p class="hint">Move: Arrow keys or WASD. Pause: Space. Restart: Enter.</p>
+        </section>
+
+        <div class="canvas-wrap">
+          <canvas id="board" width="560" height="560"></canvas>
+          <div id="overlay" class="overlay hidden">
+            <h2 id="overlay-title">Ready?</h2>
+            <p id="overlay-text">Press Start</p>
+          </div>
+        </div>
+        <p id="status" class="status">Waiting to start...</p>
+      </section>
+
+      <aside class="panel leaderboard-panel">
+        <h2>Leaderboard</h2>
+        <ol id="leaderboard" class="leaderboard"></ol>
+      </aside>
+    </main>
+    <script type="module" src="/src/mcp-app.ts"></script>
+  </body>
+</html>
